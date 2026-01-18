@@ -1,0 +1,231 @@
+:root{
+    --bg: #ffffff;
+    --text: #000;
+    --accent:  #fb2e61;
+}
+/* common css */
+*{
+    margin-top: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.container{
+    width: 1180px;
+    max-width: 100%;
+}
+.row{
+    display: flex;
+    flex-wrap: wrap;
+}
+.align-center{
+    align-items: center;
+}
+ul,li{
+    list-style: none;
+}
+h1,h2,h3,h4,h5,h6,p,span{
+    padding: 0;
+    margin: 0;
+}
+/* common css ends */
+body.dark{
+    --bg:#0f172a;
+    --text:#fff;
+}
+
+.navbar{
+box-shadow: rgba(50, 50, 93, 0.25) 0px 30px 60px -12px, rgba(0, 0, 0, 0.3) 0px 18px 36px -18px;
+}
+.filebox-navbar{
+    background: var(--bg);
+    border-bottom:1px solid #eee;
+}
+
+.logo-img{
+    height:45px;
+}
+
+.nav-link{
+    font-weight:600;
+    color:var(--text);
+    position:relative;
+}
+
+.nav-link::after{
+    content:'';
+    position:absolute;
+    width:0;
+    height:2px;
+    left:0;
+    bottom:-6px;
+    background:var(--accent);
+    transition:.3s;
+}
+
+.nav-link:hover::after{
+    width:100%;
+}
+nav ul li:hover a  {
+ transform: scale(1.1);
+ transition: transform 0.3s ease;
+}
+
+.nav-icons{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.cart-btn{
+    position:relative;
+    font-size:22px;
+    color:var(--text);
+}
+
+.cart-badge{
+    position:absolute;
+    top:-6px;
+    right:-8px;
+    background:#000;
+    color:#fff;
+    font-size:10px;
+    padding:2px 6px;
+    border-radius:50%;
+}
+
+.theme-btn{
+    border:none;
+    background:none;
+    font-size:20px;
+    color:var(--text);
+    cursor:pointer;
+}
+
+/* Offcanvas */
+.mobile-menu{
+    width:80%;
+    background:var(--bg);
+}
+
+.mobile-icons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+/*Banner Part starts*/
+#banner{
+  position:relative;
+}
+
+.bannerslide{
+  position:relative;
+  height:520px;
+  overflow:hidden;
+}
+
+.slides{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  opacity:0;
+  visibility:hidden;
+  transition:.8s ease;
+  max-height: 500px;
+}
+
+.slides.active{
+  opacity:1;
+  visibility:visible;
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+}
+
+.banner-cnt{
+  position:relative;
+  color:#fff;
+  animation: slideFade .9s ease;
+}
+
+.banner-cnt h5{
+  font-size:16px;
+  letter-spacing:2px;
+  color: #000;
+}
+
+.banner-cnt h2{
+  font-size:32px;
+  font-weight:700;
+  margin:15px 0;
+  color: #000;
+}
+
+.banner-cnt p{
+  font-size:16px;
+  line-height:1.7;
+  margin-bottom:25px;
+  color: #000;
+}
+
+.banner-cnt a{
+  display:inline-block;
+  padding:12px 30px;
+  background:#e60023;
+  color:#fff;
+  text-decoration:none;
+  border-radius:30px;
+  transition:.3s;
+}
+
+.banner-cnt a:hover{
+  background:var(--accent);
+}
+
+/* Arrow */
+.banner-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:5;
+  width:45px;
+  height:45px;
+  background:#fff;
+  color:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.banner-arrow:hover{
+  background:var(--accent);
+  color:#fff;
+}
+
+.banner-arrow.prev{ left:30px; }
+.banner-arrow.next{ right:30px; }
+
+@keyframes slideFade{
+  from{
+    opacity:0;
+    transform:translateX(40px);
+  }
+  to{
+    opacity:1;
+    transform:translateX(0);
+  }
+}
+
+/* Mobile */
+@media(max-width:768px){
+  .bannerslide{ height:420px; }
+  .banner-cnt h2{ font-size:28px; }
+}
+
+/*Banner part ends*/
